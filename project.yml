@@ -1,0 +1,52 @@
+name: Jiaogeban
+options:
+  bundleIdPrefix: com.jiaogeban
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+targets:
+  Jiaogeban:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        excludes:
+          - Info.plist
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: 教个伴
+        CFBundleShortVersionString: "2.0.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        # 后台定位：锁屏后 App 还要活着才能继续上报
+        UIBackgroundModes:
+          - location
+          - fetch
+        # 定位：网页里的「距离」和锁屏保活都靠它
+        NSLocationWhenInUseUsageDescription: 用来算你和 TA 之间的距离，以及判断你们在不在一起。
+        NSLocationAlwaysAndWhenInUseUsageDescription: 锁屏、切到别的 App 之后也要继续上报位置和「锁屏/解锁」状态，这样 TA 那边才看得到你还在。
+        NSLocationAlwaysUsageDescription: 锁屏后继续上报位置和「锁屏/解锁」状态。
+        # 菜谱识图：网页里的 <input type="file"> 会调起这两个
+        NSCameraUsageDescription: 拍下菜谱照片，自动认出食材和做法。
+        NSPhotoLibraryUsageDescription: 从相册选菜谱截图，自动认出食材和做法。
+        NSPhotoLibraryAddUsageDescription: 把做好的菜谱图存到相册。
+        NSMicrophoneUsageDescription: 发语音消息时才会用到。
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jiaogeban.presence
+        PRODUCT_NAME: Jiaogeban
+        MARKETING_VERSION: "2.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Manual
+        # WKWebView 里加载 https 页面，不需要放宽 ATS
+        ENABLE_BITCODE: NO
+    scheme:
+      testTargets: []
+      gatherCoverageData: false
