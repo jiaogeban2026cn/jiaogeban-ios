@@ -10,7 +10,7 @@ struct GuideView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("教个伴")
+                    Text("恋爱小记")
                         .font(.system(size: 34, weight: .bold, design: .rounded))
                     Text("原生版：比网页多知道三件事")
                         .font(.subheadline)
